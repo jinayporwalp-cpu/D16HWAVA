@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.W.BY JINAY</title>
+
+    <style>
+        html {
+            text-align: center;
+            background-color: darkgreen;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: white;
+            padding: 20px;
+            border: 2px solid black;
+        }
+
+        h3 { color: yellow; }
+        p { font-size: 18px; }
+        h1 { color: blue; }
+        h2 { color: orange; }
+    </style>
+</head>
+
+<body>
+
+<h1>Prepare a shopping list with JS</h1>
+
+<h3>Outline:</h3>
+<p>Create a shopping list using JavaScript.</p>
+
+<h3>Let's get started!</h3>
+<hr>
+
+<h2>Enter items:</h2>
+
+<form id="shoppingForm">
+    <input type="text" id="itemInput" placeholder="Enter an item">
+    <button type="submit">Add Item</button>
+</form>
+
+<h2>Your shopping list:</h2>
+<ul id="shoppingList"></ul>
+
+<button id="clearBtn">Clear List</button>
+
+<script>
+    var shoppingForm = document.getElementById('shoppingForm');
+    var itemInput = document.getElementById('itemInput');
+    var shoppingList = document.getElementById('shoppingList');
+    var clearBtn = document.getElementById('clearBtn');
+
+    // Add item
+    shoppingForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        var item = itemInput.value.trim();
+
+        if (item !== '') {
+            var listItem = document.createElement('li');
+            listItem.textContent = item;
+            shoppingList.appendChild(listItem);
+            itemInput.value = '';
+        }
+    });
+
+    // Clear list
+    clearBtn.addEventListener('click', function() {
+        shoppingList.innerHTML = '';
+    });
+</script>
+
+</body>
+</html>
